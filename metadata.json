@@ -1,0 +1,6 @@
+{
+  "name": "رایان کنترل",
+  "description": "نرم‌افزار مدیریت سیستم از راه دور، اشتراک‌گذاری صفحه نمایش و کنترل زنده موس و کیبورد از طریق WebSocket و WebRTC",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

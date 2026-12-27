@@ -1,0 +1,169 @@
+[
+  {
+    "deviceId": "571886336",
+    "alias": "رایانه من",
+    "hostTokenHash": "716f80c75d50d9cf6ceddf55b0ec7dce2abba5135c890602c419b3ab17335c21",
+    "passwordSalt": null,
+    "passwordHash": null,
+    "hasFixedPassword": false,
+    "fixedPasswordUpdatedAt": null,
+    "unattendedEnabled": false,
+    "allowTempPin": true,
+    "permissions": {
+      "allowScreenView": true,
+      "allowMouseKeyboard": true,
+      "allowClipboard": true,
+      "allowSystemActions": true,
+      "allowChat": true,
+      "allowFiles": true,
+      "allowAudio": true
+    },
+    "createdAt": 1798296167413,
+    "audit": [
+      {
+        "id": "1798296167413-init",
+        "timestamp": 1798296167413,
+        "event": "شناسه دائمی دستگاه صادر شد",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "deviceId": "290621926",
+    "alias": "رایانه من",
+    "hostTokenHash": "a3cef8eb25bbc27a4c6c503312490cf18dcd1d339bd481ea7f90aee2fc494f23",
+    "passwordSalt": null,
+    "passwordHash": null,
+    "hasFixedPassword": false,
+    "fixedPasswordUpdatedAt": null,
+    "unattendedEnabled": false,
+    "allowTempPin": true,
+    "permissions": {
+      "allowScreenView": true,
+      "allowMouseKeyboard": true,
+      "allowClipboard": true,
+      "allowSystemActions": true,
+      "allowChat": true,
+      "allowFiles": true,
+      "allowAudio": true
+    },
+    "createdAt": 1798296171653,
+    "audit": [
+      {
+        "id": "1798296171653-init",
+        "timestamp": 1798296171653,
+        "event": "شناسه دائمی دستگاه صادر شد",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "deviceId": "926396101",
+    "alias": "رایانه من",
+    "hostTokenHash": "d9e823d3fdc26df94083f7bf73dcc0b0d4f513f46736863127346ca30ee4f9b2",
+    "passwordSalt": null,
+    "passwordHash": null,
+    "hasFixedPassword": false,
+    "fixedPasswordUpdatedAt": null,
+    "unattendedEnabled": false,
+    "allowTempPin": true,
+    "permissions": {
+      "allowScreenView": true,
+      "allowMouseKeyboard": true,
+      "allowClipboard": true,
+      "allowSystemActions": true,
+      "allowChat": true,
+      "allowFiles": true,
+      "allowAudio": true
+    },
+    "createdAt": 1798296501000,
+    "audit": [
+      {
+        "id": "1798296501000-init",
+        "timestamp": 1798296501000,
+        "event": "شناسه دائمی دستگاه صادر شد",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "deviceId": "127917640",
+    "alias": "رایانه من",
+    "hostTokenHash": "c744ee797dfd87de4188e001fac5278735a47109f81b9f21b1240fbdd7144115",
+    "passwordSalt": null,
+    "passwordHash": null,
+    "hasFixedPassword": false,
+    "fixedPasswordUpdatedAt": null,
+    "unattendedEnabled": false,
+    "allowTempPin": true,
+    "permissions": {
+      "allowScreenView": true,
+      "allowMouseKeyboard": true,
+      "allowClipboard": true,
+      "allowSystemActions": true,
+      "allowChat": true,
+      "allowFiles": false,
+      "allowAudio": false
+    },
+    "createdAt": 1798296897528,
+    "audit": [
+      {
+        "id": "1798296898239-88f64f",
+        "timestamp": 1798296898239,
+        "event": "تنظیمات و مجوزهای دسترسی به‌روزرسانی شد",
+        "status": "ok"
+      },
+      {
+        "id": "1798296897885-685803",
+        "timestamp": 1798296897885,
+        "event": "اتصال موفق کنترل‌گر با رمز یک‌بارمصرف",
+        "status": "ok",
+        "method": "temporary",
+        "actor": "C"
+      },
+      {
+        "id": "1798296897528-init",
+        "timestamp": 1798296897528,
+        "event": "شناسه دائمی دستگاه صادر شد",
+        "status": "ok"
+      }
+    ]
+  },
+  {
+    "deviceId": "449479577",
+    "alias": "رایانه من",
+    "hostTokenHash": "568bcccb01108e5177b597cbcc07d3662289d6bf98c31ed49ed74ae916a9523e",
+    "passwordSalt": null,
+    "passwordHash": null,
+    "hasFixedPassword": false,
+    "fixedPasswordUpdatedAt": null,
+    "unattendedEnabled": false,
+    "allowTempPin": true,
+    "permissions": {
+      "allowScreenView": true,
+      "allowMouseKeyboard": true,
+      "allowClipboard": true,
+      "allowSystemActions": true,
+      "allowChat": true,
+      "allowFiles": true,
+      "allowAudio": true
+    },
+    "createdAt": 1798297348752,
+    "audit": [
+      {
+        "id": "1798297349066-348e1f",
+        "timestamp": 1798297349066,
+        "event": "اتصال موفق کنترل‌گر با رمز یک‌بارمصرف",
+        "status": "ok",
+        "method": "temporary",
+        "actor": "Windows PC"
+      },
+      {
+        "id": "1798297348752-init",
+        "timestamp": 1798297348752,
+        "event": "شناسه دائمی دستگاه صادر شد",
+        "status": "ok"
+      }
+    ]
+  }
+]
