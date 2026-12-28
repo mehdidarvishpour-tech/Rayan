@@ -1,0 +1,60 @@
+name: Build Windows Setup Installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: 'Optional version override (e.g. 1.0.0)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Ensure no .env secrets enter the build
+        shell: pwsh
+        run: |
+          if (Test-Path ".env") { Remove-Item -Force ".env" }
+          if (Test-Path ".env.local") { Remove-Item -Force ".env.local" }
+          if (Test-Path ".env.production") { Remove-Item -Force ".env.production" }
+
+      - name: Apply optional version override
+        if: ${{ inputs.release_version != '' }}
+        shell: pwsh
+        run: npm version "${{ inputs.release_version }}" --no-git-tag-version --allow-same-version
+
+      - name: Build frontend bundle
+        run: npm run build
+
+      - name: Bundle internal Express & WebSocket server
+        run: npm run build:server
+
+      - name: Build NSIS Windows installer
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --win nsis --x64 --publish never
+
+      - name: Upload Setup.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rayan-Control-Windows-Setup
+          path: release/Rayan-Control-Setup-*.exe
+          if-no-files-found: error
+          retention-days: 30

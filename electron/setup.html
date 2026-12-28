@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
+    <title>تنظیمات اولیه — رایان کنترل</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        background: radial-gradient(circle at 80% 10%, #13284d 0%, #080d18 65%);
+        color: #e2e8f0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .shell {
+        width: 100%;
+        max-width: 500px;
+        background: rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(51, 65, 85, 0.9);
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      .badge {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #2563eb, #06b6d4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      h1 {
+        font-size: 19px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+      .lead {
+        font-size: 12px;
+        color: #94a3b8;
+        margin-top: 4px;
+        line-height: 1.6;
+      }
+      .field {
+        margin-bottom: 16px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #cbd5e1;
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #334155;
+        background: #0b1220;
+        color: #f8fafc;
+        font-size: 13px;
+        outline: none;
+      }
+      input[type="text"]:focus,
+      input[type="password"]:focus {
+        border-color: #3b82f6;
+      }
+      .key-row {
+        display: flex;
+        gap: 8px;
+      }
+      .key-row input {
+        direction: ltr;
+        font-family: Consolas, monospace;
+      }
+      .icon-btn {
+        padding: 0 12px;
+        border-radius: 10px;
+        border: 1px solid #334155;
+        background: #111c33;
+        color: #cbd5e1;
+        font-size: 12px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .icon-btn:hover {
+        background: #1e293b;
+        color: #ffffff;
+      }
+      .hint {
+        margin-top: 6px;
+        font-size: 11px;
+        color: #94a3b8;
+        line-height: 1.6;
+      }
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: #cbd5e1;
+        cursor: pointer;
+        margin-bottom: 18px;
+      }
+      .status-box {
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 11px;
+        margin-bottom: 16px;
+        line-height: 1.6;
+      }
+      .status-ok {
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        color: #6ee7b7;
+      }
+      .status-warn {
+        background: rgba(245, 158, 11, 0.12);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        color: #fcd34d;
+      }
+      .status-err {
+        background: rgba(244, 63, 94, 0.14);
+        border: 1px solid rgba(244, 63, 94, 0.4);
+        color: #fda4af;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .btn-primary {
+        flex: 1;
+        padding: 11px 16px;
+        border: none;
+        border-radius: 11px;
+        background: linear-gradient(270deg, #2563eb, #4f46e5);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .btn-primary:hover {
+        opacity: 0.94;
+      }
+      .btn-primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .btn-ghost {
+        padding: 11px 14px;
+        border: 1px solid #334155;
+        border-radius: 11px;
+        background: transparent;
+        color: #cbd5e1;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .btn-ghost:hover {
+        background: #1e293b;
+        color: #ffffff;
+      }
+      .btn-danger {
+        padding: 6px 10px;
+        margin-top: 8px;
+        border: 1px solid rgba(244, 63, 94, 0.4);
+        border-radius: 8px;
+        background: rgba(244, 63, 94, 0.1);
+        color: #fda4af;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="header">
+        <div class="badge">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="14" height="10" rx="2" />
+            <path d="M6 17h6" />
+            <path d="M9 13v4" />
+            <rect x="14" y="9" width="8" height="12" rx="2" fill="#0e203c" />
+          </svg>
+        </div>
+        <div>
+          <h1>راه‌اندازی اولیه رایان کنترل</h1>
+          <p class="lead">
+            تنظیمات امن نسخه دسکتاپ ویندوز. کلید API هرگز در فایل نصب ذخیره یا
+            بسته‌بندی نمی‌شود.
+          </p>
+        </div>
+      </div>
+
+      <div id="feedback" class="status-box hidden"></div>
+
+      <form id="setupForm">
+        <div class="field">
+          <label for="alias">نام نمایشی این رایانه (اختیاری)</label>
+          <input id="alias" type="text" maxlength="48" placeholder="مثال: رایانه دفتر" />
+        </div>
+
+        <div class="field">
+          <label for="geminiKey">کلید Gemini API (اختیاری)</label>
+          <div class="key-row">
+            <input
+              id="geminiKey"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="AIza..."
+            />
+            <button id="toggleKey" type="button" class="icon-btn">نمایش</button>
+          </div>
+          <p class="hint">
+            کلید به‌صورت رمزنگاری‌شده با <strong>Windows safeStorage</strong> روی
+            همین رایانه ذخیره می‌شود و فقط در سرویس داخلی سرور در دسترس است.
+          </p>
+          <div id="savedKeyState" class="hidden">
+            <button id="clearKeyBtn" type="button" class="btn-danger">
+              حذف کلید ذخیره‌شده
+            </button>
+          </div>
+        </div>
+
+        <label class="check">
+          <input id="openAtLogin" type="checkbox" />
+          <span>اجرای خودکار برنامه هنگام ورود به ویندوز</span>
+        </label>
+
+        <div class="actions">
+          <button id="saveBtn" type="submit" class="btn-primary">
+            ذخیره و ورود به برنامه
+          </button>
+          <button id="skipBtn" type="button" class="btn-ghost">فعلاً رد شود</button>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      const api = window.rayanDesktop;
+      const form = document.getElementById('setupForm');
+      const aliasInput = document.getElementById('alias');
+      const keyInput = document.getElementById('geminiKey');
+      const toggleKeyBtn = document.getElementById('toggleKey');
+      const openAtLoginInput = document.getElementById('openAtLogin');
+      const feedback = document.getElementById('feedback');
+      const savedKeyState = document.getElementById('savedKeyState');
+      const clearKeyBtn = document.getElementById('clearKeyBtn');
+      const saveBtn = document.getElementById('saveBtn');
+      const skipBtn = document.getElementById('skipBtn');
+
+      function showFeedback(type, message) {
+        feedback.className = 'status-box ' + (type === 'ok' ? 'status-ok' : type === 'warn' ? 'status-warn' : 'status-err');
+        feedback.textContent = message;
+      }
+
+      toggleKeyBtn.addEventListener('click', () => {
+        const isPwd = keyInput.type === 'password';
+        keyInput.type = isPwd ? 'text' : 'password';
+        toggleKeyBtn.textContent = isPwd ? 'مخفی' : 'نمایش';
+      });
+
+      async function init() {
+        if (!api) return;
+        const state = await api.getSetupState();
+        aliasInput.value = state.alias || '';
+        openAtLoginInput.checked = Boolean(state.openAtLogin);
+        if (state.hasGeminiKey) {
+          savedKeyState.classList.remove('hidden');
+          keyInput.placeholder = 'کلید قبلاً رمزنگاری و ذخیره شده است';
+          showFeedback('ok', 'یک کلید Gemini API رمزنگاری‌شده در safeStorage موجود است.');
+        } else if (!state.encryptionAvailable) {
+          showFeedback('warn', 'رمزنگاری سیستم‌عامل (safeStorage) در دسترس نیست؛ کلید بدون رمزنگاری ذخیره نخواهد شد.');
+        }
+      }
+
+      clearKeyBtn.addEventListener('click', async () => {
+        if (!api) return;
+        await api.clearGeminiKey();
+        savedKeyState.classList.add('hidden');
+        keyInput.value = '';
+        keyInput.placeholder = 'AIza...';
+        showFeedback('ok', 'کلید ذخیره‌شده حذف شد.');
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!api) return;
+        saveBtn.disabled = true;
+        try {
+          const res = await api.saveSetup({
+            alias: aliasInput.value.trim(),
+            geminiApiKey: keyInput.value.trim(),
+            openAtLogin: openAtLoginInput.checked,
+          });
+          if (!res || !res.ok) {
+            showFeedback('err', (res && res.error) || 'ذخیره تنظیمات ناموفق بود.');
+            saveBtn.disabled = false;
+          }
+        } catch {
+          showFeedback('err', 'خطا در ذخیره تنظیمات.');
+          saveBtn.disabled = false;
+        }
+      });
+
+      skipBtn.addEventListener('click', async () => {
+        if (!api) return;
+        skipBtn.disabled = true;
+        await api.skipSetup();
+      });
+
+      void init();
+    </script>
+  </body>
+</html>

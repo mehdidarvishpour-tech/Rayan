@@ -6,10 +6,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import express from 'express';
-import { createServer as createViteServer } from 'vite';
 import { WebSocket, WebSocketServer } from 'ws';
 
-dotenv.config();
+if (process.env.RAYAN_DESKTOP !== '1') {
+  dotenv.config();
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -23,6 +24,7 @@ function parseInitialPort(raw: string | undefined): number {
 }
 
 const INITIAL_PORT = parseInitialPort(process.env.PORT);
+const BIND_HOST = process.env.HOST?.trim() || '0.0.0.0';
 let activePort = INITIAL_PORT;
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -34,7 +36,9 @@ const MAX_AUTH_ATTEMPTS = 5;
 const AUTH_LOCK_WINDOW_MS = 60 * 1000;
 const MAX_AUDIT_ENTRIES = 40;
 
-const DATA_DIR = path.resolve(__dirname, 'data');
+const DATA_DIR = process.env.RAYAN_DATA_DIR
+  ? path.resolve(process.env.RAYAN_DATA_DIR)
+  : path.resolve(__dirname, 'data');
 const DEVICES_FILE = path.resolve(DATA_DIR, 'devices.json');
 const SHARED_DRIVES_DIR = path.resolve(DATA_DIR, 'shared_drives');
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
@@ -2368,7 +2372,9 @@ if __name__ == "__main__":
   });
 
   if (isProduction) {
-    const distPath = path.resolve(__dirname, 'dist');
+    const distPath = process.env.RAYAN_DIST_DIR
+      ? path.resolve(process.env.RAYAN_DIST_DIR)
+      : path.resolve(__dirname, 'dist');
     app.use(express.static(distPath));
     app.get('*', (_req, res) => {
       const indexFile = path.resolve(distPath, 'index.html');
@@ -2379,6 +2385,7 @@ if __name__ == "__main__":
       }
     });
   } else {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: {
         middlewareMode: true,
@@ -2393,11 +2400,12 @@ if __name__ == "__main__":
     app.use(vite.middlewares);
   }
 
-  activePort = await listenOnAvailablePort(httpServer, INITIAL_PORT, '0.0.0.0');
+  activePort = await listenOnAvailablePort(httpServer, INITIAL_PORT, BIND_HOST);
   if (activePort !== INITIAL_PORT) {
     console.log(`Port ${INITIAL_PORT} is in use; switched to port ${activePort}.`);
   }
-  console.log(`Rayan Control server running on http://localhost:${activePort}`);
+  const displayHost = BIND_HOST === '0.0.0.0' ? 'localhost' : BIND_HOST;
+  console.log(`Rayan Control server running on http://${displayHost}:${activePort}`);
 }
 
 function listenOnAvailablePort(
