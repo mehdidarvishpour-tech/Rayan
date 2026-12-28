@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   HardDrive,
   Headphones,
   KeyRound,
@@ -26,6 +27,7 @@ import { OfflineIndicator } from './components/OfflineIndicator';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { SecuritySettingsView } from './components/SecuritySettingsView';
 import { SystemManagerView } from './components/SystemManagerView';
+import { TutorialView } from './components/TutorialView';
 import { formatRoomId, useRemoteSession } from './hooks/useRemoteSession';
 import type { NavSection } from './types';
 
@@ -43,6 +45,7 @@ const NAV_ITEMS: Array<{
   { id: 'system', label: 'مدیریت سیستم', icon: Server },
   { id: 'security', label: 'امنیت و رمز ثابت', icon: KeyRound },
   { id: 'agent', label: 'عامل دسکتاپ', icon: Terminal },
+  { id: 'tutorial', label: 'آموزش و راهنما', icon: BookOpen },
 ];
 
 export default function App() {
@@ -460,6 +463,10 @@ export default function App() {
               credentials={session.credentials}
               hostIdentity={session.hostIdentity}
             />
+          )}
+
+          {activeNav === 'tutorial' && (
+            <TutorialView onNavigate={handleSelectNav} />
           )}
         </main>
       </div>

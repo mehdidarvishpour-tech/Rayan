@@ -7,7 +7,8 @@ export type NavSection =
   | 'keyboard'
   | 'system'
   | 'security'
-  | 'agent';
+  | 'agent'
+  | 'tutorial';
 
 export type DevicePlatform =
   | 'android'

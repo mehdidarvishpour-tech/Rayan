@@ -14,7 +14,16 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = Number(process.env.PORT || 3000);
+function parseInitialPort(raw: string | undefined): number {
+  const parsed = Number.parseInt(raw ?? '', 10);
+  if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 65535) {
+    return parsed;
+  }
+  return 3000;
+}
+
+const INITIAL_PORT = parseInitialPort(process.env.PORT);
+let activePort = INITIAL_PORT;
 const isProduction = process.env.NODE_ENV === 'production';
 
 const MAX_ROOMS = 250;
@@ -1410,7 +1419,7 @@ async function startServer() {
     const proto =
       req.headers['x-forwarded-proto'] === 'https' || req.protocol === 'https' ? 'wss' : 'ws';
     const hostHeader = sanitizeText(req.headers['x-forwarded-host'] || req.headers.host, 128);
-    const wsUrl = hostHeader ? `${proto}://${hostHeader}/ws` : `ws://localhost:${PORT}/ws`;
+    const wsUrl = hostHeader ? `${proto}://${hostHeader}/ws` : `ws://localhost:${activePort}/ws`;
 
     const script = buildPythonAgentScript(wsUrl, roomId);
     res.setHeader('Content-Type', 'text/x-python; charset=utf-8');
@@ -1424,7 +1433,7 @@ async function startServer() {
     const proto =
       req.headers['x-forwarded-proto'] === 'https' || req.protocol === 'https' ? 'https' : 'http';
     const rawHost = sanitizeText(req.headers['x-forwarded-host'] || req.headers.host, 128);
-    const safeHost = /^[a-zA-Z0-9.:-]+$/.test(rawHost) ? rawHost : `localhost:${PORT}`;
+    const safeHost = /^[a-zA-Z0-9.:-]+$/.test(rawHost) ? rawHost : `localhost:${activePort}`;
     const baseUrl = `${proto}://${safeHost}`;
     const batLines = [
       '@echo off',
@@ -1459,7 +1468,7 @@ async function startServer() {
     const proto =
       req.headers['x-forwarded-proto'] === 'https' || req.protocol === 'https' ? 'wss' : 'ws';
     const hostHeader = sanitizeText(req.headers['x-forwarded-host'] || req.headers.host, 128);
-    const safeHost = /^[a-zA-Z0-9.:-]+$/.test(hostHeader) ? hostHeader : `localhost:${PORT}`;
+    const safeHost = /^[a-zA-Z0-9.:-]+$/.test(hostHeader) ? hostHeader : `localhost:${activePort}`;
     const wsUrl = `${proto}://${safeHost}/ws`;
     const androidScript = `#!/usr/bin/env python3
 """
@@ -2384,8 +2393,52 @@ if __name__ == "__main__":
     app.use(vite.middlewares);
   }
 
-  httpServer.listen(PORT, '0.0.0.0', () => {
-    console.log(`Rayan Control server running on http://localhost:${PORT}`);
+  activePort = await listenOnAvailablePort(httpServer, INITIAL_PORT, '0.0.0.0');
+  if (activePort !== INITIAL_PORT) {
+    console.log(`Port ${INITIAL_PORT} is in use; switched to port ${activePort}.`);
+  }
+  console.log(`Rayan Control server running on http://localhost:${activePort}`);
+}
+
+function listenOnAvailablePort(
+  server: http.Server,
+  startPort: number,
+  host: string,
+  maxAttempts = 100,
+): Promise<number> {
+  return new Promise((resolve, reject) => {
+    let currentPort = startPort;
+    let attempts = 0;
+
+    const cleanup = () => {
+      server.removeListener('error', onError);
+      server.removeListener('listening', onListening);
+    };
+
+    const onListening = () => {
+      cleanup();
+      const address = server.address();
+      if (address && typeof address === 'object') {
+        resolve(address.port);
+      } else {
+        resolve(currentPort);
+      }
+    };
+
+    const onError = (err: NodeJS.ErrnoException) => {
+      if (err.code === 'EADDRINUSE' && attempts < maxAttempts && currentPort < 65535) {
+        attempts += 1;
+        currentPort += 1;
+        server.listen(currentPort, host);
+        return;
+      }
+      cleanup();
+      reject(err);
+    };
+
+    server.on('error', onError);
+    server.on('listening', onListening);
+    server.listen(currentPort, host);
   });
 }
 
